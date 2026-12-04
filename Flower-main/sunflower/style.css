@@ -1,0 +1,718 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000;
+  --sunflower-brown: #8B4513;
+  --sunflower-yellow: #FFD700;
+  --stem-green: #228B22;
+  --leaf-green: #32CD32;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+  padding: 50px 0px;
+}
+
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+}
+
+.flowers {
+  position: relative;
+  transform: scale(0.9);
+}
+
+/* Sunflower Base */
+.flower {
+  position: absolute;
+  bottom: 10vmin;
+  transform-origin: bottom center;
+  z-index: 10;
+  --fl-speed: 0.8s;
+}
+
+/* Sunflower 1 - Center */
+.sunflower--1 {
+  left: 50%;
+  transform: translateX(-50%);
+  animation: moving-flower-1 4s linear infinite;
+}
+.sunflower--1 .flower__line {
+  height: 70vmin;
+  animation-delay: 0.3s;
+}
+.sunflower--1 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+.sunflower--1 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.4s backwards; }
+.sunflower--1 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.2s backwards; }
+.sunflower--1 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1s backwards; }
+.sunflower--1 .flower__line__leaf--5 { animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+.sunflower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2s backwards; }
+
+/* Sunflower 2 - Left */
+.sunflower--2 {
+  left: 20%;
+  transform: rotate(15deg);
+  animation: moving-flower-2 4s linear infinite;
+}
+.sunflower--2 .flower__line {
+  height: 55vmin;
+  animation-delay: 0.6s;
+}
+.sunflower--2 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.9s backwards; }
+.sunflower--2 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+.sunflower--2 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+.sunflower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
+
+/* Sunflower 3 - Right */
+.sunflower--3 {
+  left: 80%;
+  transform: rotate(-20deg);
+  animation: moving-flower-3 4s linear infinite;
+}
+.sunflower--3 .flower__line {
+  height: 60vmin;
+  animation-delay: 0.9s;
+}
+.sunflower--3 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+.sunflower--3 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+.sunflower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+.sunflower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+
+/* Sunflower leafs (flower head) */
+.sunflower__leafs {
+  position: relative;
+  animation: blooming-flower 2s backwards;
+}
+.sunflower__leafs--1 { animation-delay: 1.1s; }
+.sunflower__leafs--2 { animation-delay: 1.4s; }
+.sunflower__leafs--3 { animation-delay: 1.7s; }
+.sunflower__leafs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  width: 12vmin;
+  height: 12vmin;
+  background-color: var(--sunflower-yellow);
+  filter: blur(15vmin);
+  opacity: 0.5;
+}
+
+/* Sunflower Petals */
+.sunflower__petal {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 4vmin;
+  height: 12vmin;
+  background: linear-gradient(to top, var(--sunflower-brown), var(--sunflower-yellow));
+  border-radius: 50%;
+  transform-origin: bottom center;
+}
+
+.sunflower__petal--1 { transform: translate(-50%, 0%) rotate(0deg) translateY(-8vmin); animation: blooming-petal 0.5s 2s backwards; }
+.sunflower__petal--2 { transform: translate(-50%, 0%) rotate(22.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.1s backwards; }
+.sunflower__petal--3 { transform: translate(-50%, 0%) rotate(45deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.2s backwards; }
+.sunflower__petal--4 { transform: translate(-50%, 0%) rotate(67.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.3s backwards; }
+.sunflower__petal--5 { transform: translate(-50%, 0%) rotate(90deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.4s backwards; }
+.sunflower__petal--6 { transform: translate(-50%, 0%) rotate(112.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.5s backwards; }
+.sunflower__petal--7 { transform: translate(-50%, 0%) rotate(135deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.6s backwards; }
+.sunflower__petal--8 { transform: translate(-50%, 0%) rotate(157.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.7s backwards; }
+.sunflower__petal--9 { transform: translate(-50%, 0%) rotate(180deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.8s backwards; }
+.sunflower__petal--10 { transform: translate(-50%, 0%) rotate(202.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 2.9s backwards; }
+.sunflower__petal--11 { transform: translate(-50%, 0%) rotate(225deg) translateY(-8vmin); animation: blooming-petal 0.5s 3s backwards; }
+.sunflower__petal--12 { transform: translate(-50%, 0%) rotate(247.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 3.1s backwards; }
+.sunflower__petal--13 { transform: translate(-50%, 0%) rotate(270deg) translateY(-8vmin); animation: blooming-petal 0.5s 3.2s backwards; }
+.sunflower__petal--14 { transform: translate(-50%, 0%) rotate(292.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 3.3s backwards; }
+.sunflower__petal--15 { transform: translate(-50%, 0%) rotate(315deg) translateY(-8vmin); animation: blooming-petal 0.5s 3.4s backwards; }
+.sunflower__petal--16 { transform: translate(-50%, 0%) rotate(337.5deg) translateY(-8vmin); animation: blooming-petal 0.5s 3.5s backwards; }
+
+@keyframes blooming-petal {
+  0% { transform: translate(-50%, 0%) rotate(var(--r, 0deg)) translateY(-8vmin) scale(0); }
+}
+
+/* Sunflower Center */
+.sunflower__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6vmin;
+  height: 6vmin;
+  background: radial-gradient(circle, var(--sunflower-brown) 0%, #5D3A1A 100%);
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: inset 0 0 2vmin rgba(0,0,0,0.5);
+}
+
+.sunflower__center::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: repeating-radial-gradient(#3d2512 0, #3d2512 2px, #5D3A1A 2px, #5D3A1A 4px);
+  border-radius: 50%;
+}
+
+/* Flower Line (Stem) */
+.flower__line {
+  height: 55vmin;
+  width: 1.5vmin;
+  background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)), linear-gradient(to top, transparent 10%, var(--stem-green), var(--leaf-green));
+  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+  animation: grow-flower-tree 4s backwards;
+}
+
+.flower__line__leaf {
+  --w: 7vmin;
+  --h: calc(var(--w) + 2vmin);
+  position: absolute;
+  top: 20%;
+  left: 90%;
+  width: var(--w);
+  height: var(--h);
+  border-top-right-radius: var(--h);
+  border-bottom-left-radius: var(--h);
+  background-image: linear-gradient(to top, rgba(34, 139, 34, 0.4), var(--leaf-green));
+}
+
+.flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--2 { top: 45%; transform: rotate(70deg) rotateY(30deg); }
+.flower__line__leaf--3, .flower__line__leaf--4, .flower__line__leaf--6 {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-left-radius: var(--h);
+  border-bottom-right-radius: var(--h);
+  left: -460%;
+  top: 12%;
+  transform: rotate(-70deg) rotateY(30deg);
+}
+.flower__line__leaf--4 { top: 40%; }
+.flower__line__leaf--5 { top: 0; transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0.6); }
+.flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
+
+/* Lights */
+.flower__light {
+  position: absolute;
+  bottom: 0vmin;
+  width: 1vmin;
+  height: 1vmin;
+  background-color: rgb(255, 251, 0);
+  border-radius: 50%;
+  filter: blur(0.2vmin);
+  animation: light-ans 4s linear infinite backwards;
+}
+.flower__light:nth-child(odd) { background-color: #23f0ff; }
+.flower__light--1 { left: -2vmin; animation-delay: 1s; }
+.flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
+.flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+.flower__light--4 { left: 6vmin; animation-delay: 0.9s; }
+.flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+.flower__light--6 { left: -4vmin; animation-delay: 3s; }
+.flower__light--7 { left: 3vmin; animation-delay: 2s; }
+.flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+
+/* Grass Styles */
+.flower__grass {
+  --c: #159faa;
+  --line-w: 1.5vmin;
+  position: absolute;
+  bottom: 12vmin;
+  left: -7vmin;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 20;
+  transform-origin: bottom center;
+  transform: rotate(-48deg) rotateY(40deg);
+}
+.flower__grass--1 { animation: moving-grass 2s linear infinite; }
+.flower__grass--2 {
+  left: 2vmin;
+  bottom: 10vmin;
+  transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+  opacity: 0.8;
+  z-index: 0;
+  animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--top {
+  width: 7vmin;
+  height: 10vmin;
+  border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center;
+  transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px;
+  width: var(--line-w);
+  height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin;
+  position: absolute;
+  width: calc(var(--size) * 2.1);
+  height: var(--size);
+  border-top-left-radius: var(--size);
+  border-top-right-radius: var(--size);
+  background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+  z-index: 100;
+}
+.flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+.flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+@keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+.flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+.flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__overlay {
+  position: absolute;
+  top: -10%;
+  right: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  filter: blur(1.5vmin);
+  z-index: 100;
+}
+
+/* Bee Styles */
+.bee {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  z-index: 100;
+  animation: bee-fly 8s ease-in-out infinite;
+}
+
+@keyframes bee-fly {
+  0%, 100% { transform: translate(-30vmin, 0) rotate(0deg); }
+  25% { transform: translate(10vmin, -15vmin) rotate(10deg); }
+  50% { transform: translate(30vmin, -5vmin) rotate(-5deg); }
+  75% { transform: translate(0vmin, -20vmin) rotate(5deg); }
+}
+
+.bee__body {
+  position: relative;
+  width: 3vmin;
+  height: 4vmin;
+  background: linear-gradient(90deg, #FFD700 0%, #FFD700 30%, #1a1a1a 30%, #1a1a1a 50%, #FFD700 50%, #FFD700 80%, #1a1a1a 80%, #1a1a1a 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: bee-bob 0.15s ease-in-out infinite;
+}
+
+@keyframes bee-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.15vmin); }
+}
+
+.bee__stripe--1, .bee__stripe--2, .bee__stripe--3 {
+  position: absolute;
+  width: 100%;
+  height: 0.3vmin;
+  background: #1a1a1a;
+}
+.bee__stripe--1 { top: 30%; }
+.bee__stripe--2 { top: 50%; }
+.bee__stripe--3 { top: 70%; }
+
+.bee__wing {
+  position: absolute;
+  width: 2.5vmin;
+  height: 1.5vmin;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: bee-wing-flutter 0.1s ease-in-out infinite;
+}
+.bee__wing--left { top: -0.5vmin; left: -1.5vmin; transform-origin: right center; }
+.bee__wing--right { top: -0.5vmin; right: -1.5vmin; transform-origin: left center; }
+
+@keyframes bee-wing-flutter {
+  0%, 100% { transform: rotate(-20deg) scaleY(1); }
+  50% { transform: rotate(-20deg) scaleY(0.6); }
+}
+
+.bee__eye {
+  position: absolute;
+  top: 20%;
+  width: 0.4vmin;
+  height: 0.4vmin;
+  background: #000;
+  border-radius: 50%;
+}
+.bee__eye--left { left: 10%; }
+.bee__eye--right { right: 10%; }
+
+.bee__stinger {
+  position: absolute;
+  bottom: -0.5vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 0.3vmin solid transparent;
+  border-right: 0.3vmin solid transparent;
+  border-top: 0.6vmin solid #1a1a1a;
+}
+
+/* Growing elements */
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+@keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+@keyframes blooming-flower { 0% { transform: scale(0); } }
+
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0vmin); }
+  25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+  75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); }
+}
+
+/* Flower movements */
+@keyframes moving-flower-1 {
+  0%, 100% { transform: translateX(-50%) rotate(2deg); }
+  50% { transform: translateX(-50%) rotate(-2deg); }
+}
+@keyframes moving-flower-2 {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes moving-flower-3 {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(-20deg) rotateY(-10deg); }
+}
+
+@keyframes blooming-leaf-right { 0% { transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0); } }
+@keyframes blooming-leaf-left { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+
+@keyframes moving-grass {
+  0%, 100% { transform: rotate(-48deg) rotateY(40deg); }
+  50% { transform: rotate(-50deg) rotateY(40deg); }
+}
+@keyframes moving-grass--2 {
+  0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); }
+  50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); }
+}
+
+/* Long grass clusters */
+.long-g {
+  position: absolute;
+  bottom: 25vmin;
+  left: -42vmin;
+  transform-origin: bottom left;
+}
+.long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+  z-index: 0;
+  animation: moving-grass--2 1.5s linear infinite;
+}
+.flower__grass--top {
+  width: 7vmin;
+  height: 10vmin;
+  border-top-right-radius: 100%;
+  border-right: var(--line-w) solid var(--c);
+  transform-origin: bottom center;
+  transform: rotate(-2deg);
+}
+.flower__grass--bottom {
+  margin-top: -2px;
+  width: var(--line-w);
+  height: 25vmin;
+  background-image: linear-gradient(to top, transparent, var(--c));
+}
+.flower__grass__leaf {
+  --size: 10vmin;
+  position: absolute;
+  width: calc(var(--size) * 2.1);
+  height: var(--size);
+  border-top-left-radius: var(--size);
+  border-top-right-radius: var(--size);
+  background-image: linear-gradient(to top, transparent, transparent 30%, var(--c));
+  z-index: 100;
+}
+.flower__grass__leaf--1 {
+  top: -6%;
+  left: 30%;
+  --size: 6vmin;
+  transform: rotate(-20deg);
+  animation: growing-grass-ans--1 2s 2.6s backwards;
+}
+@keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+.flower__grass__leaf--2 {
+  top: -5%;
+  left: -110%;
+  --size: 6vmin;
+  transform: rotate(10deg);
+  animation: growing-grass-ans--2 2s 2.4s linear backwards;
+}
+@keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--3 {
+  top: 5%;
+  left: 60%;
+  --size: 8vmin;
+  transform: rotate(-18deg) rotateX(-20deg);
+  animation: growing-grass-ans--3 2s 2.2s linear backwards;
+}
+@keyframes growing-grass-ans--3 { 
+  0% { 
+    transform-origin: bottom left; 
+    transform: rotate(-18deg) rotateX(-20deg) scale(0); 
+  } 
+}
+.flower__grass__leaf--4 {
+  top: 6%;
+  left: -135%;
+  --size: 8vmin;
+  transform: rotate(2deg);
+  animation: growing-grass-ans--4 2s 2s linear backwards;
+}
+@keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+.flower__grass__leaf--5 {
+  top: 20%;
+  left: 60%;
+  --size: 10vmin;
+  transform: rotate(-24deg) rotateX(-20deg);
+  animation: growing-grass-ans--5 2s 1.8s linear backwards;
+}
+@keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+.flower__grass__leaf--6 {
+  top: 22%;
+  left: -180%;
+  --size: 10vmin;
+  transform: rotate(10deg);
+  animation: growing-grass-ans--6 2s 1.6s linear backwards;
+}
+@keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__leaf--7 {
+  top: 39%;
+  left: 70%;
+  --size: 10vmin;
+  transform: rotate(-10deg);
+  animation: growing-grass-ans--7 2s 1.4s linear backwards;
+}
+@keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+.flower__grass__leaf--8 {
+  top: 40%;
+  left: -215%;
+  --size: 11vmin;
+  transform: rotate(10deg);
+  animation: growing-grass-ans--8 2s 1.2s linear backwards;
+}
+@keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+.flower__grass__overlay {
+  position: absolute;
+  top: -10%;
+  right: 0%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  filter: blur(1.5vmin);
+  z-index: 100;
+}
+
+/* Bee Styles */
+.bee {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  z-index: 100;
+  animation: bee-fly 8s ease-in-out infinite;
+}
+
+@keyframes bee-fly {
+  0%, 100% { transform: translate(-30vmin, 0) rotate(0deg); }
+  25% { transform: translate(10vmin, -15vmin) rotate(10deg); }
+  50% { transform: translate(30vmin, -5vmin) rotate(-5deg); }
+  75% { transform: translate(0vmin, -20vmin) rotate(5deg); }
+}
+
+.bee__body {
+  position: relative;
+  width: 3vmin;
+  height: 4vmin;
+  background: linear-gradient(90deg, #FFD700 0%, #FFD700 30%, #1a1a1a 30%, #1a1a1a 50%, #FFD700 50%, #FFD700 80%, #1a1a1a 80%, #1a1a1a 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: bee-bob 0.15s ease-in-out infinite;
+}
+
+@keyframes bee-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.15vmin); }
+}
+
+.bee__stripe--1, .bee__stripe--2, .bee__stripe--3 {
+  position: absolute;
+  width: 100%;
+  height: 0.3vmin;
+  background: #1a1a1a;
+}
+.bee__stripe--1 { top: 30%; }
+.bee__stripe--2 { top: 50%; }
+.bee__stripe--3 { top: 70%; }
+
+.bee__wing {
+  position: absolute;
+  width: 2.5vmin;
+  height: 1.5vmin;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: bee-wing-flutter 0.1s ease-in-out infinite;
+}
+.bee__wing--left { top: -0.5vmin; left: -1.5vmin; transform-origin: right center; }
+.bee__wing--right { top: -0.5vmin; right: -1.5vmin; transform-origin: left center; }
+
+@keyframes bee-wing-flutter {
+  0%, 100% { transform: rotate(-20deg) scaleY(1); }
+  50% { transform: rotate(-20deg) scaleY(0.6); }
+}
+
+.bee__eye {
+  position: absolute;
+  top: 20%;
+  width: 0.4vmin;
+  height: 0.4vmin;
+  background: #000;
+  border-radius: 50%;
+}
+.bee__eye--left { left: 10%; }
+.bee__eye--right { right: 10%; }
+
+.bee__stinger {
+  position: absolute;
+  bottom: -0.5vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 0.3vmin solid transparent;
+  border-right: 0.3vmin solid transparent;
+  border-top: 0.6vmin solid #1a1a1a;
+}
+
+/* Growing elements */
+.grow-ans { animation: grow-ans 2s var(--d) backwards; }
+@keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+
+.growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+@keyframes growing-grass-ans { 0% { transform: scale(0); } }
+
+@keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+
+@keyframes blooming-flower { 0% { transform: scale(0); } }
+
+@keyframes light-ans {
+  0% { opacity: 0; transform: translateY(0vmin); }
+  25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+  50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+  75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+  100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); }
+}
+
+/* Flower movements */
+@keyframes moving-flower-1 {
+  0%, 100% { transform: translateX(-50%) rotate(2deg); }
+  50% { transform: translateX(-50%) rotate(-2deg); }
+}
+@keyframes moving-flower-2 {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes blooming-leaf-right { 0% { transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0); } }
+@keyframes blooming-leaf-left { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+
+@keyframes moving-grass {
+  0%, 100% { transform: rotate(-48deg) rotateY(40deg); }
+  50% { transform: rotate(-50deg) rotateY(40deg); }
+}
+@keyframes moving-grass--2 {
+  0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); }
+  50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); }
+}
+
+/* Long grass clusters */
+.long-g {
+  position: absolute;
+  bottom: 25vmin;
+  left: -42vmin;
+  transform-origin: bottom left;
+}
+.long-g--1 {
+  bottom: 0vmin;
+  transform: scale(0.8) rotate(-5deg);
+}
+.long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+.long-g--1 .leaf--1 {
+  --w: 5vmin;
+  --h: 60vmin;
+  left: -2vmin;
+  transform: rotate(3deg) rotateY(-180deg);
+}
+.long-g .leaf {
+  --w: 15vmin;
+  --h: 40vmin;
+  --c: #1aaa15;
+  position: absolute;
+  bottom: 0;
+  width: var(--w);
+  height: var(--h);
+  border-top-left-radius: 100%;
+  border-left: 2vmin solid var(--c);
+  -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color));
+  transform-origin: bottom center;
+}
+.long-g .leaf--0 {
+  left: 2vmin;
+  animation: leaf-ans-1 4s linear infinite;
+}
+.long-g .leaf--1 {
+  --w: 5vmin;
+  --h: 60vmin;
+  animation: leaf-ans-1 4s linear infinite;
+}
+
+@keyframes leaf-ans-1 {
+  0%, 100% { transform: rotate(-5deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.1); }
+}
+
+/* Not loaded state */
+.not-loaded * {
+  animation-play-state: paused !important;
+}
